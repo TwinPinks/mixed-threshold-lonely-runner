@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you cite this work, please cite the preprint."
+title: "Mixed-Threshold Lonely Runner Bounds for Five and Six Integer Speeds"
+type: software
+authors:
+  - family-names: Chernov
+    given-names: Stepan
+repository-code: "https://github.com/TwinPinks/mixed-threshold-lonely-runner"
+preferred-citation:
+  type: unpublished
+  title: "Mixed-Threshold Lonely Runner Bounds for Five and Six Integer Speeds"
+  authors:
+    - family-names: Chernov
+      given-names: Stepan
+  year: 2026
+  version: "V2"
+  url: "https://github.com/TwinPinks/mixed-threshold-lonely-runner"
