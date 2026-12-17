@@ -2,6 +2,8 @@
 
 Preprint by Stepan Chernov, 17 December 2026. Manuscript revision V2.
 
+[Published preprint on Zenodo](https://doi.org/10.5281/zenodo.25338472)
+
 - [Article (PDF)](MLRC.pdf)
 - [LaTeX source](source/MLRC.tex) and [build instructions](source/README.md)
 - [Verification programs and archived results](reproducibility/README.md)

@@ -7,11 +7,14 @@ authors:
     given-names: Stepan
 repository-code: "https://github.com/TwinPinks/mixed-threshold-lonely-runner"
 preferred-citation:
-  type: unpublished
+  type: report
+  institution:
+    name: Zenodo
   title: "Mixed-Threshold Lonely Runner Bounds for Five and Six Integer Speeds"
   authors:
     - family-names: Chernov
       given-names: Stepan
   year: 2026
   version: "V2"
-  url: "https://github.com/TwinPinks/mixed-threshold-lonely-runner"
+  doi: "10.5281/zenodo.25338472"
+  url: "https://doi.org/10.5281/zenodo.25338472"
