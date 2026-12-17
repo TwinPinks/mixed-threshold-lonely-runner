@@ -1,0 +1,538 @@
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[OT1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\setlength{\LTcapwidth}{\textwidth}
+\usepackage[hidelinks]{hyperref}
+\usepackage[expansion=false]{microtype}
+\hypersetup{pdftitle={Mixed-Threshold Lonely Runner Bounds for Five and Six Integer Speeds},pdfauthor={Stepan Chernov}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{certificate}{Certificate}
+\renewcommand{\thecertificate}{C\arabic{certificate}}
+\title{Mixed-Threshold Lonely Runner Bounds for Five and Six Integer Speeds}
+\author{Stepan Chernov\\\small Independent Researcher}
+\date{17 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish two bounds for the mixed-threshold Lonely Runner problem.
+For any five distinct positive integer speeds, the thresholds
+\(1/4,1/8,1/8,1/8,1/8\) can all be strengthened by an additive margin
+of \(1/1600\). For six distinct positive integer speeds, the thresholds
+\(1/4,1/8,1/8,1/8,1/8,1/8\) are always attainable.
+The computer-assisted proof combines lower-dimensional mixed-threshold estimates,
+coordinate coalescence, Euclidean lattice transference, and exhaustive modular
+verification at 28 primes, with lifts to moduli \(8p\) and \(16p\).
+Two implementations agree on all finite checks. The six-speed bound is
+sharp with respect to a uniform additive increment.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Lonely Runner Conjecture, mixed thresholds,
+Diophantine approximation, lattice transference, computer-assisted proof.\\
+\textbf{2020 Mathematics Subject Classification:} 11K60.
+
+\section{Introduction and main results}\label{introduction-and-main-results}
+The ordinary Lonely Runner Conjecture asks for a common time at which all
+nonstationary runners are at least a fixed distance from the stationary one.
+Jensen~\cite{jensen} introduced a mixed-threshold formulation in which the
+required distances can depend on the speed.
+Recent computer-assisted approaches to the ordinary problem combine
+bounds on counterexamples with modular verification~\cite{rosenfeld,trakul,sung,allikvere}.
+We adapt that strategy to one distinguished coordinate with a stronger
+threshold. The finite computations are exhaustive, not statistical.
+
+Write \(\|x\|\) for the distance to the nearest integer. For an ordered
+tuple of distinct positive integers \(v=(v_0,\ldots,v_{n-1})\), let
+
+\[G_v(t)=\min_{0\le i<n}(\|v_it\|-\delta_i),\qquad \delta_0=1/4,\quad\delta_i=1/8\ (i>0).\]
+
+\begin{theorem}[Five speeds]\label{thm:five}
+For every ordered tuple of five distinct positive integer speeds
+\(v=(v_0,\ldots,v_4)\), there exists \(t\in\mathbb R\) such that
+\[
+\|v_0t\|\geq \frac14+\frac1{1600},\qquad
+\|v_it\|\geq \frac18+\frac1{1600}\quad(1\leq i\leq4).
+\]
+Equivalently, \(G_v(t)\geq1/1600\).
+\end{theorem}
+
+\begin{theorem}[Six speeds]\label{thm:six}
+For every ordered tuple of six distinct positive integer speeds
+\(v=(v_0,\ldots,v_5)\), there exists \(t\in\mathbb R\) such that
+\[
+\|v_0t\|\geq \frac14,\qquad
+\|v_it\|\geq \frac18\quad(1\leq i\leq5).
+\]
+Equivalently, \(G_v(t)\geq0\).
+\end{theorem}
+
+\textbf{Sharpness of the qualitative distinction.} In Theorem~\ref{thm:six} no
+universal strictly positive additive margin is possible: the ordered
+tuple (1,2,3,4,5,7) has feasible times exactly 3/8 and 5/8 modulo 1, and
+its maximum margin is zero. A direct interval calculation is given in
+Section~\ref{sharpness}.
+
+Scaling all speeds by the same positive integer does not change the
+maximum margin (rescale time); hence we may assume \(\gcd(v)=1\). Signs
+of speeds do not affect the distances. The stronger threshold remains on
+the distinguished coordinate throughout.
+
+\section{Uniform margins for one through four
+speeds}\label{uniform-margins-for-one-through-four-speeds}
+
+\begin{lemma}[Lower-dimensional margins]\label{lem:margins}
+For \(1\leq j\leq4\), consider one distinguished speed with threshold \(1/4\) and \(j-1\)
+other distinct positive integer speeds with threshold \(1/8\). There is a time at which every threshold is exceeded by at least
+\(\rho_j\), where
+\[
+(\rho_1,\rho_2,\rho_3,\rho_4)=(1/4,1/12,1/36,1/480).\tag{1}
+\]
+\end{lemma}
+\begin{proof}
+For one speed take its phase to be 1/2. For the other cases, let
+
+\[S_a=\{t\in[0,1]:\|at\|\ge1/4\},\qquad J(a,b)=\operatorname{meas}(S_a\cap\{t:\|bt\|<1/8\}).\]
+
+The measure of \(S_a\) is 1/2. Put \(A=a/\gcd(a,b)\) and
+\(B=b/\gcd(a,b)\). By periodicity \(J(a,b)=J(A,B)\). The Fourier
+coefficients of the periodic indicator of \(\|x\|<d\) are \(2d\) at zero
+and \(\sin(2\pi kd)/(\pi k)\) at nonzero k. The complementary indicator
+has negatives of the nonzero coefficients. Integrating their dilations,
+using the coprimality of A and B to identify the matching modes, gives
+
+\[J(A,B)=\frac18-\frac{2}{\pi^2AB}\sum_{j\ge1}\frac{\sin(\pi Bj/2)\sin(\pi Aj/4)}{j^2}.\tag{2}\]
+
+The equality follows, for example, by the \(L^2\) Fourier inner-product
+identity; values at finitely many endpoints do not alter the integral.
+The matched series is absolutely convergent. Even j vanish, and
+\(\sum_{j\ge1,\ j\text{ odd}}j^{-2}=\pi^2/8\), so
+
+\[ |J(A,B)-1/8|\le 1/(4AB).\tag{3}\]
+
+If \(AB\geq10\) this gives \(J\le3/20\). For \(AB<10\), the complete
+list is checked by exact intersection of rational intervals in
+\texttt{verify\_analytic.py}; the output is included in
+\texttt{analytic\_results.txt}. For reproducibility without code, the
+table is obtained by subtracting from \(1/2\) the total length of the
+intersections of the intervals \([(h+1/4)/A,(h+3/4)/A]\) and
+\([(k+1/8)/B,(k+7/8)/B]\), for \(0\le h<A\), \(0\le k<B\).
+
+\begin{table}[htbp]
+\centering
+\caption{Pairwise overlap values for reduced ratios with product below ten.}
+\begin{tabular}{@{}llll@{}}
+\toprule
+A:B & J & A:B & J \\
+\midrule
+
+
+
+1:1 & 0 & 2:1 & 0 \\
+1:2 & 1/8 & 2:3 & 1/6 \\
+1:3 & 1/6 & 3:1 & 1/12 \\
+1:4 & 1/8 & 3:2 & 1/8 \\
+1:5 & 1/10 & 4:1 & 1/8 \\
+1:6 & 1/8 & 5:1 & 3/20 \\
+1:7 & 1/7 & 6:1 & 1/6 \\
+1:8 & 1/8 & 7:1 & 1/7 \\
+1:9 & 1/9 & 8:1 & 1/8 \\
+& & 9:1 & 1/9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thus \(J\le1/6\) in all cases, with the only exceptions to \(J\le3/20\)
+being 1:3, 2:3, and 6:1, in the order distinguished : ordinary.
+
+The common feasible set has measure at least 1/2 minus the sum of the
+\(j-1\) overlaps. Increasing every threshold by \(\eta\) removes at most
+\(2j\eta\) of the period, because each individual safe set shrinks in
+measure by \(2\eta\). For \(j=2\) and \(j=3\) the initial free measures
+are at least 1/3 and 1/6. Hence for all \(\eta\) strictly below 1/12 and
+1/36 respectively a feasible time exists. By continuity and compactness,
+the same is true at these endpoints.
+
+For \(j=4\), if at least one ratio is nonexceptional, the initial free
+measure is at least \(1/2-2/6-3/20=1/60\). The preceding argument then
+gives \(\rho_4=1/480\). Otherwise all three ordinary speeds are distinct
+and the only possible normalized ordered tuple is (6,18,9,1), up to
+permutation of the ordinary speeds. At t=1/4 its distances are
+(1/2,1/2,1/4,1/4), giving margin at least 1/8. This proves (1).
+\end{proof}
+
+\section{A dimension-reduction
+lemma}\label{a-dimension-reduction-lemma}
+
+Call a rational subspace \(E\subseteq\mathbb R^n\) coordinate-free if
+every coordinate functional \(\ell_i\) is nonzero on \(E\).
+
+\begin{lemma}[Coordinate coalescence, adapted from \cite{yi}]\label{lem:coalesce}
+A coordinate-free rational subspace of dimension \(s\) contains a
+rational line with an integer generator having no zero coordinates and
+at most \(n-s+1\) distinct absolute coordinate values.
+\end{lemma}
+\begin{proof}
+By the
+coalescence lemma of \cite{yi}, when \(s=\dim E\geq2\) there is a rational
+hyperplane \(E'\subset E\) that is still coordinate-free and on which
+two coordinate functionals, nonproportional on \(E\), become equal up to
+sign. To see the rationality and nonvanishing mechanism, choose a plane
+spanned by two independent coordinate functionals in \(E^*\); the signed
+coordinate directions in this plane form a finite centrally symmetric
+set of rays. Two adjacent rays bound an open sector containing no such
+ray. Their signed coordinate representatives sum to a form \(\phi\) in
+that sector, so \(\ker\phi\) cannot annihilate any coordinate
+functional. The relation defining this kernel identifies two distinct
+coordinates up to sign. Repeat until dimension one: each restriction
+decreases the number of equivalence classes under equality up to sign by
+at least one, without splitting any existing class. An integer generator
+of the resulting rational line thus has nonzero coordinates and at most
+\(n-s+1\) distinct absolute values.
+\end{proof}
+
+If E contains the original positive speed vector v, then E is
+coordinate-free. Its subtorus \(E/(E\cap\mathbb Z^n)\) consequently
+contains a circle to which a lower-dimensional margin bound applies.
+Merge coordinates of equal absolute speed, retaining the stronger
+threshold if the distinguished coordinate belongs to that class. For a
+circle with at most j=\(n-s+1\) distinct absolute speeds, its margin is
+at least \(\rho_j\), provided the bounds used are nonincreasing with j.
+Thus the subtorus contains a point with margin \(\rho_j\).
+
+\section{Quantitative reduction via Euclidean lattice
+transference}\label{quantitative-reduction-via-euclidean-lattice-transference}
+
+For a full-rank Euclidean lattice L in dimension d, use Banaszczyk's
+transference bound
+
+\[\mu(L)\lambda_1(L^*)\le d/2,\tag{4}\]
+
+where \(\mu\) is the Euclidean covering radius and \(\lambda_1\) is the
+length of a shortest nonzero dual vector. See Banaszczyk \cite{ban}. This
+is Theorem (2.2), with the covering radius and first dual minimum in the
+indicated order, and is the external geometry-of-numbers theorem used
+here.
+
+\begin{proposition}[Finite counterexample bound]\label{prop:bound}
+Assume nonincreasing guaranteed margins \(\rho_j>\varepsilon\geq0\)
+for \(1\leq j<n\). If a primitive positive integer speed tuple \(v\)
+never reaches margin \(\varepsilon\), then
+\[
+\|v\|_2\leq\prod_{j=1}^{n-1}\frac{n-j}{2(\rho_j-\varepsilon)}.
+\]
+\end{proposition}
+\begin{proof}
+Suppose a primitive v has no time with margin at least \(\varepsilon\)
+(\(\varepsilon\geq0\)). Inductively let W be the real span of r
+independent integer relations \(m_i\cdot v=0\), initially zero, and set
+\(E=W^\perp\), \(\Gamma=E\cap\mathbb Z^n\), \(F=E\cap v^\perp\), and
+\(L=\pi_F\Gamma\). Here \(\pi_F\) is orthogonal projection. Because E is
+rational and v is a primitive integer vector in it, L is a lattice in F
+of dimension d=n-r-1 (extend v to an integer basis of \(\Gamma\)). Its dual
+in \(F\) is
+
+\[L^*=\{y\in F: y\cdot\Gamma\subseteq\mathbb Z\}=\Gamma^*\cap F,\qquad \Gamma^*=\pi_E\mathbb Z^n.\]
+
+For the last identity, a functional integral on \(\Gamma\) extends to an
+integer functional on \(\mathbb Z^n\): \(\Gamma\) is saturated and hence a direct
+summand as an abelian group. Conversely any projection of an integer
+vector is integral on \(\Gamma\). This explicitly justifies lifting a
+shortest dual vector back to a relation; there is no assumption that a
+nonprimitive chosen basis of W is saturated.
+
+Let \(j=r+1\). By Section~\ref{a-dimension-reduction-lemma} the torus of E contains some \(x\in E\) of
+margin at least \(\rho_j\). Distances to the nearest integer are
+1-Lipschitz, so changing x by a vector of Euclidean length
+\(\le\rho_j-\varepsilon\) preserves margin at least epsilon. If the
+projection of x onto F lay within that distance of L, there would exist
+\(\gamma\in\Gamma\) and real t such that
+\(\|x-\gamma-tv\|_2\le\rho_j-\varepsilon\). Then tv would attain the
+target margin, a contradiction. Therefore \(\mu(L)>\rho_j-\varepsilon\).
+By (4), a shortest nonzero \(y\in L^*\) has length strictly less than
+\(d/[2(\rho_j-\varepsilon)]\). Write \(y=\pi_E m\) for an integer m.
+Since \(v\in E\) and \(y\cdot v=0\), we have \(m\cdot v=0\). Since y is
+nonzero, m is independent of W. Its Gram--Schmidt component orthogonal
+to W is y.
+
+After n-1 steps, the resulting independent relations generate a
+finite-index sublattice of \(\Lambda_v=\{m\in\mathbb Z^n:m\cdot v=0\}\).
+The determinant of \(\Lambda_v\) equals \(\|v\|_2\): choose z with
+\(z\cdot v=1\) by primitivity, extend a basis of \(\Lambda_v\) by z to a
+basis of \(\mathbb Z^n\), and compare the volume with the height \(1/\|v\|_2\).
+Taking the product of the Gram--Schmidt lengths of the found relations
+proves
+
+\[\|v\|_2\le\prod_{j=1}^{n-1}\frac{n-j}{2(\rho_j-\varepsilon)}.\tag{5}\]
+
+Only lower-dimensional margins strictly above epsilon are needed. No
+enumeration of relation lattices is needed for (5).
+\end{proof}
+
+\section{Finite modular
+certificate}\label{finite-modular-certificate}
+
+Let \(\mathcal P\) be the following 28 primes (denoted \texttt{P} in the
+code):
+
+127, 131, 137, 139, 157, 163, 167, 173, 191, 193, 197, 199, 211, 223,
+227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293.
+
+Let \(d_q(z)=\min(z\bmod q,q-(z\bmod q))\). On a grid t=k/q the desired
+inequalities are exactly \(4d_q(kv_0)\ge q\) and \(8d_q(kv_i)\ge q\) for
+i\textgreater0. All grid tests use these non-strict integer
+inequalities, including boundary points. It suffices to check
+\(0\le k\le\lfloor q/2\rfloor\) by sign symmetry of time.
+
+\begin{certificate}\label{cert:1}
+For each p in P, for every five-component tuple
+with no coordinate divisible by p, there is a good time on the grid k/p
+at the unstrengthened thresholds.
+\end{certificate}
+
+\begin{certificate}\label{cert:2}
+For each p in P, for every six-component tuple
+with no coordinate divisible by p and at least one odd coordinate, there
+is a good time on the grid k/(16p) at the unstrengthened thresholds.
+\end{certificate}
+
+\subsection{Prime level:
+completeness}\label{prime-level-completeness}
+
+At p, multiply all speeds by the inverse of the distinguished residue,
+so its residue is 1. Multiplication by a unit permutes grid times, and
+signs and permutations of ordinary speeds preserve feasibility. We may
+thus take the ordinary residues from \{1,\ldots,(p-1)/2\}. On the safe
+distinguished set
+\(S_p=\{\lfloor p/4\rfloor+1,\ldots,\lfloor p/2\rfloor\}\), let
+\(B_r=\{k\in S_p:8d_p(rk)<p\}\). A tuple fails exactly when the union of
+its ordinary masks is all of \(S_p\).~Every failure with at most four
+distinct residues extends to a four-element subset. The program checks
+every such subset; none is a cover. This proves C1 and rules out
+repetitions among the five ordinary residues of a six-component failure.
+Every five-element subset is then checked exactly once by increasing
+indices. The 28 primes yield 192,964,870 four-element subsets and
+4,681,526,534 five-element subsets, of which exactly 1,856 are covers of
+size five.
+
+\subsection{Lifts: completeness and
+parity}\label{lifts-completeness-and-parity}
+
+Fix one of the normalized prime covers \((1,r_1,\ldots,r_5)\). For
+modulus 8p or 16p, the same normalization modulo p and sign/permutation
+operations can be performed globally: the unit for normalization modulo
+p can be chosen to be 1 modulo 16 by CRT. Each coordinate of a lift
+modulo 8p is uniquely specified by its fixed residue modulo p and an
+independent residue \(s_i\in\{0,...,7\}\) modulo 8. At least one \(s_i\)
+is odd by hypothesis.
+
+If no \(s_i\) is zero, the pure grid k/8 already gives a solution: for
+an odd distinguished residue use k=1 or 3 to achieve folded residue 3;
+for an even nonzero distinguished residue every odd k gives folded
+residue at least 2. Each ordinary nonzero residue stays nonzero under
+any odd k, giving distance \(\ge1/8\). Consequently a failing lift must
+have some zero coordinate modulo 8.
+
+The primary verifier (\texttt{verify.cpp}) enumerates all tuples of the
+\(s_i\) satisfying these conditions, using the symmetry that the first
+odd \(s_i\) can be made 1 by multiplying all coordinates by a unit that
+is 1 modulo p.~This unit can also be lifted to a unit modulo 16p,
+preserving feasibility there. Every such normalized tuple is tested on
+all grid times for \(8p\) via exact bitset intersections. The two masks
+use no floating-point comparisons. The distinguished-safe prime mask
+occupies at most 73 bits, fitting in an unsigned 128-bit word. At
+composite moduli the code uses vectors of 64-bit words or explicit time
+tables; residue products are bounded by \((16\cdot293)^2<2^{31}\). The
+58 failures are additionally checked by direct integer distances, and
+every one of their 64 lifts modulo 16p is checked directly by scanning
+the half grid. No failures remain. If the 8p grid had a witness, it
+remains a witness at 16p because 8p divides 16p. Likewise a witness at p
+persists on both grids.
+
+The second verifier (\texttt{verify\_independent.cpp}) intersects safe
+masks at p rather than taking unions of forbidden masks, uses a
+time-major table of admissible coordinate residues at 8p, and does not
+normalize the first odd residue. It enumerates every tuple of residues
+with some odd and some zero coordinate. It independently finds 232
+failures at 8p and checks all 14,848 lifts at 16p by direct integer
+distances. No failures remain. The factor of four is the free action of
+the four odd units of Z/8 on tuples with at least one odd coordinate.
+The two logs agree per prime. This proves C2 by exhaustive computation.
+
+The full source code, actual output logs, exact arithmetic checks and
+reproduction commands are included. No random samples, floating-point
+phase comparisons, unproved pruning rule, or assumed relation-lattice
+classification are involved. The two implementations share the analytic
+reductions and are not independent mathematical proofs.
+
+\section{Proof of the five-speed bound}\label{proof-of-theorem-a}
+\begin{proof}[Proof of Theorem~\ref{thm:five}]
+
+Assume a primitive five-tuple fails to reach \(\varepsilon=1/1600\). By
+(1) and (5),
+
+\[\|v\|_2\le \frac{265420800000000}{144516337}<1836615<127^3.\]
+
+Take the first eleven primes of P, ending with 197. Each speed is less
+than \(127^3\) and can therefore be divisible by at most two of those
+primes. The five speeds cover at most ten primes, so some prime p in
+this subset divides no coordinate. Apply C1. Since p is odd, neither p/4
+nor p/8 is an integer; every successful integer phase inequality has
+positive additive slack at least 1/(8p). In particular
+\(G_v(k/p)\ge 1/(8\cdot197)>1/1600\), contradiction. This proves Theorem~\ref{thm:five}. Set \(\rho_5=1/1600\).
+\end{proof}
+
+\section{Proof of the six-speed bound}\label{proof-of-theorem-b}
+\begin{proof}[Proof of Theorem~\ref{thm:six}]
+
+Suppose a primitive six-tuple has no time with margin \(\ge0\). Use
+\(\varepsilon=0\) and the five lower-dimensional guarantees in (5). Then
+
+\[\|v\|_2\le 10\cdot24\cdot54\cdot480\cdot800=4,976,640,000<127^5.\]
+
+Each coordinate can be divisible by at most four primes from P. Six
+coordinates cover at most 24 primes, while P has 28. Choose a prime
+dividing no coordinate. A primitive tuple also has at least one odd
+coordinate. Certificate C2 yields a time k/(16p) with the required
+non-strict inequalities. This contradicts the assumption and proves
+Theorem~\ref{thm:six}.
+\end{proof}
+
+\section{Sharpness}\label{sharpness}
+
+For \((v_0,\ldots,v_5)=(1,2,3,4,5,7)\), by the symmetry \(t\mapsto 1-t\)
+it suffices to intersect the safe sets on \([0,1/2]\). For speed \(a\)
+and threshold \(\delta\), the safe intervals in \([0,1]\) are
+\([(h+\delta)/a,(h+1-\delta)/a]\) for \(0\le h<a\). Intersecting
+successively gives:
+
+\begin{table}[htbp]
+\centering
+\caption{Exact feasible intervals for the tight six-speed example.}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Last speed included & Remaining intervals in \([0,1/2]\) \\
+\midrule
+
+
+
+1 & \([1/4,1/2]\) \\
+2 & \([1/4,7/16]\) \\
+3 & \([1/4,7/24]\cup[3/8,7/16]\) \\
+4 & \([9/32,7/24]\cup[3/8,7/16]\) \\
+5 & \([9/32,7/24]\cup\{3/8\}\cup[17/40,7/16]\) \\
+7 & \(\{3/8\}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thus precisely \(3/8\) and \(5/8\) are feasible modulo one. At those
+times at least one ordinary distance equals \(1/8\). The maximal
+additive margin is zero.
+
+\section{Implementation and reproducibility}\label{reproducibility}
+
+The accompanying archive contains the full two C++17 programs, the
+Python rational-arithmetic check, their output logs, checksum manifest,
+and reproduction instructions. No external dataset is necessary. For
+each of the 28 primes the check counts failures on the prime grid and
+subsequent lifts. The aggregate counts are:
+
+\begin{table}[htbp]
+\centering
+\caption{Aggregate results of the exhaustive modular checks.}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Check & Count \\
+\midrule
+
+
+
+Four-element prime subsets & 192,964,870 \\
+Five-element prime subsets & 4,681,526,534 \\
+Four-mask covers & 0 \\
+Five-mask covers & 1,856 \\
+Failed normalized classes at \(8p\) & 58 \\
+Failed classes without parity normalization at \(8p\) & 232 \\
+Lifts checked at \(16p\) (normalized) & 3,712 \\
+Lifts checked at \(16p\) (unnormalized) & 14,848 \\
+Remaining failures at \(16p\) & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The original C++17 programs were replayed with GCC 14.2.0 and the rational-arithmetic verifier with Python 3.13.5 on 17 December 2026, matching the archived outputs byte for byte. The two implementations differ in their
+prime-mask representation and in their treatment of parity; both rely on
+the same theoretical reduction. They were developed within the same
+AI-assisted research workflow. No formal proof-assistant verification or
+external refereeing is claimed.
+
+\section{Context and limitations}\label{context-and-limitations}
+
+Jensen \cite{jensen} defines the mixed-threshold problem and derives exact
+pair integrals; the unstrengthened five-speed statement is announced
+there. Here the uniform five-speed margin is used to establish a finite
+bound in the six-speed case. Coalescence is an established result
+\cite{yi}, and prime-divisibility and modular lifting are established
+techniques \cite{allikvere}. Beck and Everett \cite{beck} study short relations,
+including generalizations to unequal thresholds. We do not claim novelty
+for those techniques. The six-speed claim is not asserted to settle
+general LRC or to hold for arbitrary real speeds. Nor is the five-speed
+margin claimed optimal. A targeted literature search has not established
+priority or found a direct implication giving the precise six-speed
+assertion. This is a preprint; independent expert review is outstanding.
+
+\section*{Data availability}
+The source and exact computation records accompany this manuscript as
+\texttt{MLRC\_source.zip} and \texttt{MLRC\_reproducibility.zip}.
+The reproduction archive includes per-prime logs, checksum manifests,
+build and execution instructions, and internal audit notes.
+
+\section*{Use of artificial intelligence} ChatGPT assisted in developing proof ideas,
+writing and testing code, auditing the argument and drafting the
+manuscript. The mathematical argument and reproducible computations,
+rather than AI-generated assertions, constitute the evidence presented
+for examination.
+
+\begin{thebibliography}{99}
+
+\bibitem{jensen} A. Jensen, \emph{Mixed thresholds in the Lonely Runner
+Conjecture}, arXiv:2605.27941v1 (2026).
+\url{https://arxiv.org/abs/2605.27941v1}.
+
+\bibitem{yi} H. Yi, K. Gill, R. Kim and B. Bu, \emph{Barely lonely runners:
+four to seven speeds and short odd relations}, arXiv:2610.40694v3
+(2026), Lemma 11.2. \url{https://arxiv.org/abs/2610.40694v3}.
+
+\bibitem{ban} W. Banaszczyk, \emph{New bounds in some transference theorems in
+the geometry of numbers}, Math. Ann. 296 (1993), 625--635.
+\url{https://doi.org/10.1007/BF01445125}.
+
+\bibitem{allikvere} J. Allikvere, \emph{Fourteen and fifteen lonely runners},
+arXiv:2609.02604v2 (2026). \url{https://arxiv.org/abs/2609.02604v2}.
+
+\bibitem{beck} M. Beck and S. Everett, \emph{Lonely Runner Relations},
+arXiv:2609.06259v3 (2026). \url{https://arxiv.org/abs/2609.06259v3}.
+
+\bibitem{rosenfeld}
+M. Rosenfeld, \emph{The lonely runner conjecture holds for eight runners},
+arXiv:2509.14111v2 (2025).
+\url{https://arxiv.org/abs/2509.14111v2}.
+
+\bibitem{trakul}
+T. Trakulthongchai, \emph{Nine and Ten Lonely Runners},
+Electronic Journal of Combinatorics 33(2) (2026), P2.46.
+\url{https://doi.org/10.37236/14972}.
+
+\bibitem{sung}
+T. Sungkawichai and T. Trakulthongchai,
+\emph{Eleven, twelve, and thirteen lonely runners},
+arXiv:2604.23906v3 (2026).
+\url{https://arxiv.org/abs/2604.23906v3}.
+\end{thebibliography}
+\end{document}
